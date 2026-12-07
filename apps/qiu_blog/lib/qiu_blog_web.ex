@@ -19,10 +19,12 @@ defmodule QiuBlogWeb do
 
   def controller do
     quote do
-      use Phoenix.Controller, namespace: QiuBlogWeb
+      use Phoenix.Controller,
+        formats: [html: "View", json: "View"],
+        layouts: [html: {QiuBlogWeb.LayoutView, :app}]
 
       import Plug.Conn
-      import QiuBlogWeb.Gettext
+      use Gettext, backend: QiuBlogWeb.Gettext
       alias QiuBlogWeb.Router.Helpers, as: Routes
     end
   end
@@ -35,7 +37,7 @@ defmodule QiuBlogWeb do
 
       # Import convenience functions from controllers
       import Phoenix.Controller,
-        only: [get_flash: 1, get_flash: 2, view_module: 1, view_template: 1]
+        only: [view_module: 1, view_template: 1]
 
       # Include shared imports and aliases for views
       unquote(view_helpers())
@@ -45,7 +47,7 @@ defmodule QiuBlogWeb do
   def live_view do
     quote do
       use Phoenix.LiveView,
-        layout: {QiuBlogWeb.LayoutView, "live.html"}
+        layout: {QiuBlogWeb.LayoutView, :live}
 
       unquote(view_helpers())
     end
@@ -72,23 +74,27 @@ defmodule QiuBlogWeb do
   def channel do
     quote do
       use Phoenix.Channel
-      import QiuBlogWeb.Gettext
+      use Gettext, backend: QiuBlogWeb.Gettext
     end
   end
 
   defp view_helpers do
     quote do
       # Use all HTML functionality (forms, tags, etc)
-      use Phoenix.HTML
+      import Phoenix.HTML
+      import PhoenixHTMLHelpers.Form
+      import PhoenixHTMLHelpers.Link
+      import PhoenixHTMLHelpers.Tag
+      import PhoenixHTMLHelpers.Format
 
-      # Import LiveView and .heex helpers (live_render, live_patch, <.form>, etc)
-      import Phoenix.LiveView.Helpers
+      # Import LiveView and .heex helpers (<.link>, <.form>, etc)
+      import Phoenix.Component
 
       # Import basic rendering functionality (render, render_layout, etc)
       import Phoenix.View
 
       import QiuBlogWeb.ErrorHelpers
-      import QiuBlogWeb.Gettext
+      use Gettext, backend: QiuBlogWeb.Gettext
       alias QiuBlogWeb.Router.Helpers, as: Routes
     end
   end

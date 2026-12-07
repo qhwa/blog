@@ -23,7 +23,7 @@ config :qiu_blog, QiuBlogWeb.Endpoint,
 
 # Configure esbuild (the version is required)
 config :esbuild,
-  version: "0.12.17",
+  version: "0.25.0",
   default: [
     args:
       ~w(js/app.js --bundle --target=es2016 --outdir=../priv/static/assets --loader:.png=file --public-path=/assets --loader:.woff2=file),

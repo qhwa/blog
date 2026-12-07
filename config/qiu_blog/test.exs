@@ -11,4 +11,4 @@ config :qiu_blog, QiuBlog.Mailer,
   adapter: Swoosh.Adapters.Test
 
 # Print only warnings and errors during test
-config :logger, level: :warn
+config :logger, level: :warning
