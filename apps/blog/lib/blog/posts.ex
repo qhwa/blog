@@ -9,11 +9,24 @@ defmodule Blog.Posts do
 
   @external_resource Path.join(posts_dir, "info.txt")
 
+  @posts_glob Path.join(posts_dir, "/**/*.md")
+
   paths =
-    posts_dir
-    |> Path.join("/**/*.md")
+    @posts_glob
     |> Path.wildcard()
     |> Enum.sort(:desc)
+
+  # `@external_resource` only tracks files that already existed at compile
+  # time, so new posts would not trigger a recompile. Recompile whenever the
+  # set of post files changes.
+  @paths_hash :erlang.md5(paths)
+
+  def __mix_recompile__? do
+    @posts_glob
+    |> Path.wildcard()
+    |> Enum.sort(:desc)
+    |> :erlang.md5() != @paths_hash
+  end
 
   posts =
     for path <- paths do

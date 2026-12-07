@@ -138,7 +138,6 @@ Before delving into the practical application, it's crucial to comprehend the st
 
 Let's consider a scenario where the sales department frequently updates the discount rules on a monthly basis. In such cases, it's imperative to ensure that these rules can be modified without altering the primary application code. Furthermore, the sales team, often unfamiliar with Elixir programming, should be able to update the rules effortlessly. However, although versioning the rules for tracking purposes is beneficial, it is not a mandatory requirement at present.
 
-
 ## Implementing Decision Tables in Elixir
 
 In the context of Elixir, the [Tablex][] library can be helpful for working with decision tables. By utilizing the Tablex library, the decision table can be conveniently represented in a textual format. Here is an example of how the Tablex library can be used within the Elixir environment.
@@ -205,9 +204,6 @@ MyDecisionTable.run(user: %{level: 1}, order: %{amount: 100})
 #=> %{discount: "20%"}
 ```
 
-
-
-
 ## Utilizing Decision Tables for Optimization
 
 By incorporating the decision table approach, businesses can enjoy several advantages, including streamlined configuration management, improved rule extraction, and consistent performance levels. Moving forward, we will explore advanced features of the Tablex library and how it aids in dynamic decision table optimization and programmatic modification.
@@ -216,4 +212,3 @@ Stay tuned for the upcoming section, where we delve deeper into the diverse func
 
 [Decision Table]: https://en.wikipedia.org/wiki/Decision_table
 [Tablex]: https://github.com/elixir-tablex/tablex
-[ETS]: https://www.erlang.org/doc/man/ets.html

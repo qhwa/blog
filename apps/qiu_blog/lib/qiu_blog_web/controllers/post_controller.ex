@@ -64,6 +64,12 @@ defmodule QiuBlogWeb.PostController do
 
   defp first_image(body) do
     case Regex.run(~r/<img src="(.+)"/U, body) do
+      [_, "http" <> _ = src] ->
+        src
+
+      [_, "//" <> _ = src] ->
+        "https:" <> src
+
       [_, src] ->
         Routes.static_url(QiuBlogWeb.Endpoint, src)
 
