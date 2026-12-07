@@ -9,7 +9,7 @@ defmodule Blog.MixProject do
       config_path: "../../config/config.exs",
       deps_path: "../../deps",
       lockfile: "../../mix.lock",
-      elixir: "~> 1.12",
+      elixir: "~> 1.15",
       start_permanent: Mix.env() == :prod,
       deps: deps()
     ]
@@ -27,7 +27,7 @@ defmodule Blog.MixProject do
     [
       {:markdown, "~> 0.1.1", hex: :still_markdown},
       {:html_entities, "~> 0.5"},
-      {:makeup, "~> 1.0", override: true},
+      {:makeup, "~> 1.2"},
       {:makeup_elixir, ">= 0.0.0"},
       {:makeup_erlang, ">= 0.0.0"},
       {:makeup_html, ">= 0.0.0"},
