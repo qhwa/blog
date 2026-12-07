@@ -17,7 +17,7 @@
 #   docker image, with a development
 #   toolset.
 # -----------------------------------
-FROM hexpm/elixir:1.12.2-erlang-24.1-debian-buster-20210902 AS elixir-builder
+FROM hexpm/elixir:1.20.5-erlang-29.1.3-debian-trixie-20261123 AS elixir-builder
 
 RUN apt update && apt install -y git build-essential
 
@@ -27,11 +27,6 @@ RUN apt update && apt install -y git build-essential
 RUN mix local.hex --force
 RUN mix local.rebar --force
 
-RUN mkdir -p /root/.config/rebar3 && \
-  echo '{plugins, [rebar3_hex]}.' > /root/.config/rebar3/rebar.config
-
-RUN /root/.mix/rebar3 plugins upgrade rebar3_hex
-
 # -----------------------------------
 # Base Image #2: Elixir Runner
 # - Elixir Application Runner
@@ -39,7 +34,7 @@ RUN /root/.mix/rebar3 plugins upgrade rebar3_hex
 #   system image to host your
 #   application
 # -----------------------------------
-FROM debian:buster as elixir-runner
+FROM debian:trixie-20261123-slim AS elixir-runner
 
 # You can add any libraries required by your application
 # here:
@@ -48,7 +43,11 @@ RUN apt-get update && \
   apt-get install -y \
   # If you're using `:crypto`, you'll need openssl installed \
   libssl-dev \
-  locales
+  libstdc++6 \
+  libncurses6 \
+  ca-certificates \
+  locales && \
+  rm -rf /var/lib/apt/lists/*
 
 RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && \
     locale-gen
