@@ -235,3 +235,10 @@ summary {
   align-items: center;
 }
 
+p.caption {
+  margin-top: -0.5em;
+  font-size: 0.9em;
+  font-style: italic;
+  font-weight: 300;
+  opacity: 0.65;
+}

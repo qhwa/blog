@@ -24,6 +24,8 @@ Estu 是我的朋友，也是我在 [Zubale](https://www.zubale.com/) 的前同�
 
 ![with-estu](/post-images/with-estu.jpg)
 
+<p class="caption">Estu（左）和我，2026 年 11 月摄于危地马拉。他拍合影总喜欢这样：歪着角度，从下往上拍，把大片天空也装进来。</p>
+
 我们正在筹集 22,000 美元，用于支付他这一轮的治疗费用。他的朋友们已经慷慨解囊，现在只差几千美元了。如果您愿意支持他，请在这里捐款：
 
 <a class="share-card" href="https://www.gofundme.com/f/ayudemos-a-estu-a-recibir-el-tratamiento-que-puede-salvarle" target="_blank" rel="noopener">

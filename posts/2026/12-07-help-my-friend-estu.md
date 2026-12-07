@@ -24,6 +24,8 @@ He researched the option, got excited, and applied for an Indian visa right away
 
 ![with-estu](/post-images/with-estu.jpg)
 
+<p class="caption">Estu (left) and me in Guatemala, November 2026. He always takes group photos like this: tilted, shot from below, with plenty of sky.</p>
+
 We're raising $22,000 USD to cover this round of his treatment. His friends have already given generously, and we're now just a few thousand dollars short. If you'd like to support him, please donate here:
 
 <a class="share-card" href="https://www.gofundme.com/f/ayudemos-a-estu-a-recibir-el-tratamiento-que-puede-salvarle" target="_blank" rel="noopener">
